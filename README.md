@@ -1,38 +1,40 @@
 # AI & AR-Driven Home Automation System
 
-## Overview
-A home-automation project exploring intelligent device monitoring and automated control using sensor inputs, AI-based decision logic, IoT connectivity, and AR visualization concepts.
+A small smart-home portfolio application with sensor simulation, an explainable automation rule engine, device controls, and a room visualization dashboard.
 
-## Technologies
-Python · Artificial Intelligence · IoT · Augmented Reality
+## Features
+- Simulated temperature, motion, and ambient-light sensors
+- Rule-based automation with readable explanations
+- Light, fan, and security-alarm device controls
+- REST endpoints for sensor and device updates
+- Responsive room visualization and activity history
 
-## Main Components
-- Sensor input and connected-device monitoring.
-- Application-side processing and device operations.
-- AI-based decision logic for supported automation actions.
-- AR visualization concepts for system information.
+## Tech stack
+Python, Flask, JavaScript, HTML/CSS, IoT concepts, rule-based decision logic.
 
-## Workflow
-1. Sensors or connected devices provide input.
-2. The application receives and processes the input.
-3. Decision logic evaluates the current conditions.
-4. The system issues supported device-control actions.
-5. The interface displays device or system status.
+## Run locally
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+Open http://127.0.0.1:5000.
 
-## Suggested Repository Layout
-```text
-application/    # Python application and decision logic
-iot/            # Device communication and sensor integration
-ar-interface/   # AR implementation, if included
-docs/           # Architecture, setup notes, screenshots
-README.md
+## Automation rules
+- Motion detected + ambient light below 35%: switch on the living-room light.
+- No motion: switch off the living-room light.
+- Temperature at least 27°C: switch on the fan.
+- Temperature at most 23°C: switch off the fan.
+
+## API
+`GET /api/state`, `POST /api/sensor`, `POST /api/device`, and `POST /api/automation/run`.
+
+## Tests
+```bash
+pytest
 ```
 
-## Setup
-Add the exact sensor/controller details, IoT protocol, AR platform, dependencies, environment variables, and tested run commands for your implementation.
-
-## Testing
-Describe the sensor inputs, device-control scenarios, decision cases, and AR interactions that you actually tested.
-
-## Important
-Do not claim a specific AI model, AR SDK, device, protocol, or cloud service unless it is present in your code.
+## Scope and future work
+This is an explainable rule-based automation demo, not a trained machine-learning model. The room view is an interactive 2D visualization and AR-ready concept, not full augmented reality. Future improvements could add a trained prediction model, MQTT-connected hardware, user authentication, persistent storage, and WebXR camera tracking.

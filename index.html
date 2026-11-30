@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Home Control</title><link rel="stylesheet" href="/static/style.css"></head><body><main>
+<header><p class="eyebrow">CONNECTED HOME / AUTOMATION LAB</p><h1>Home control center</h1><p>Adjust simulated sensors, run explainable automation rules, and preview the room layout.</p></header>
+<section class="layout"><div class="panel"><h2>Room visualization</h2><div class="room"><div class="lamp" id="lamp">LIGHT</div><div class="sofa">SOFA</div><div class="fan" id="fan">FAN</div><div class="alarm" id="alarm">SECURITY</div></div><p class="hint">Interactive 2D room visualization. AR-ready concept only; no camera-based AR tracking is implemented.</p></div>
+<div class="panel"><h2>Devices</h2><div id="devices"></div><h2>Sensor inputs</h2>
+<label>Temperature <output id="tempval">24</output> °C<input id="temp" type="range" min="15" max="40" value="24"></label>
+<label>Motion <select id="motion"><option value="0">No motion</option><option value="1">Motion detected</option></select></label>
+<label>Ambient light <output id="lightval">60</output>%<input id="light" type="range" min="0" max="100" value="60"></label>
+<button id="run">Run automation rules</button></div></section>
+<section class="panel"><h2>Automation activity</h2><ul id="history"></ul></section>
+</main><script src="/static/app.js"></script></body></html>
